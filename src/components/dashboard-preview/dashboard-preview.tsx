@@ -227,8 +227,8 @@ export function DashboardPreview({
     const px = (event.clientX - rect.left) / rect.width;
     const py = (event.clientY - rect.top) / rect.height;
     setTilt({
-      rotateX: (0.5 - py) * 6.5,
-      rotateY: (px - 0.5) * 7.5,
+      rotateX: (0.5 - py) * 2.2,
+      rotateY: (px - 0.5) * 2.8,
     });
   }
 
@@ -254,20 +254,23 @@ export function DashboardPreview({
         >
           <div className={styles.frameGlow} aria-hidden="true" />
           <div
-            className={styles.frameInner}
+            className={styles.tiltLayer}
             style={{
-              height: DASH_H * scale,
-              transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
+              transform: `perspective(1800px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
               boxShadow:
                 tilt.rotateX !== 0 || tilt.rotateY !== 0
-                  ? "0 34px 76px rgba(15, 23, 42, 0.14)"
-                  : "0 22px 52px rgba(15, 23, 42, 0.08)",
+                  ? "0 24px 48px rgba(15, 23, 42, 0.10)"
+                  : "0 18px 40px rgba(15, 23, 42, 0.06)",
             }}
           >
             <div
-              className={styles.dashboardScale}
-              style={{ transform: `scale(${scale})` }}
+              className={styles.frameInner}
+              style={{ height: DASH_H * scale }}
             >
+              <div
+                className={styles.dashboardScale}
+                style={{ transform: `scale(${scale})` }}
+              >
             <div className={styles.dashRoot}>
               <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
 
@@ -385,11 +388,12 @@ export function DashboardPreview({
                       </button>
                     </div>
                   )}
-                </div>
-              </div>
-            </div>
-            </div>
-          </div>
+	                </div>
+	              </div>
+	            </div>
+	              </div>
+	            </div>
+	          </div>
         </motion.div>
       </div>
 

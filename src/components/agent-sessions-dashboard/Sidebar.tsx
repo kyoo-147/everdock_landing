@@ -100,8 +100,8 @@ export default function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                   padding: "0 12px",
                   border: "none",
                   borderRadius: 12,
-                  background: active ? "#eceff3" : "transparent",
-                  color: active ? "#415066" : "#66758f",
+                  background: active ? "#e2e6ec" : "transparent",
+                  color: active ? "#3a475b" : "#66758f",
                   cursor: "pointer",
                   fontSize: 13,
                   fontWeight: active ? 600 : 500,
@@ -119,7 +119,7 @@ export default function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                     style={{
                       width: 17,
                       height: 17,
-                      color: active ? "#6b778c" : "#98a3b6",
+                      color: active ? "#59667a" : "#98a3b6",
                     }}
                   />
                   <span>{item.label}</span>
@@ -132,8 +132,8 @@ export default function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                       borderRadius: 999,
                       fontSize: 10,
                       fontWeight: 600,
-                      background: active ? "#e3e7ee" : "#edf1f6",
-                      color: active ? "#68758a" : "#738198",
+                      background: active ? "#d8dee7" : "#edf1f6",
+                      color: active ? "#59667a" : "#738198",
                     }}
                   >
                     {item.badge}

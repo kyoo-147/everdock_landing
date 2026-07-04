@@ -15,8 +15,6 @@
   position: relative;
   border-radius: 24px;
   padding: 1px;
-  transform-style: preserve-3d;
-  perspective: 1800px;
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.92),
@@ -25,6 +23,15 @@
   box-shadow:
     0 32px 80px rgba(15, 23, 42, 0.08),
     0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.tiltLayer {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 220ms ease-out,
+    box-shadow 220ms ease-out;
+  will-change: transform;
 }
 
 .frameGlow {
@@ -45,10 +52,6 @@
   overflow: hidden;
   border-radius: 23px;
   background: #F7FAFF;
-  transform-style: preserve-3d;
-  transition:
-    transform 180ms ease-out,
-    box-shadow 180ms ease-out;
 }
 
 .dashboardScale {

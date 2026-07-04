@@ -18,6 +18,7 @@ export default function SessionDetails({
   const [gpuVal, setGpuVal] = useState(0);
   const [netVal, setNetVal] = useState(0);
   const [runtimeSeconds, setRuntimeSeconds] = useState(0);
+  const [activeDetailTab, setActiveDetailTab] = useState("Overview");
 
   useEffect(() => {
     if (!session) return;
@@ -39,6 +40,10 @@ export default function SessionDetails({
     }, 2200);
     return () => window.clearInterval(timer);
   }, [session]);
+
+  useEffect(() => {
+    setActiveDetailTab("Overview");
+  }, [session?.id]);
 
   if (!session) {
     return <div style={{ flex: 1, background: "#ffffff" }} />;
@@ -86,6 +91,54 @@ export default function SessionDetails({
     "OK Build completed in 10.6s",
     "$ _",
   ];
+
+  const detailTabs = ["Overview", "Terminal", "Files", "Config", "Metrics", "Logs", "Events"];
+
+  const panelTitle =
+    activeDetailTab === "Overview" ? "Live Terminal" : activeDetailTab;
+
+  const panelLines =
+    activeDetailTab === "Overview" || activeDetailTab === "Terminal"
+      ? displayTerminalLines
+      : activeDetailTab === "Files"
+        ? [
+            "src/app/page.tsx",
+            "src/components/dashboard-preview/dashboard-preview.tsx",
+            "src/components/agent-sessions-dashboard/SessionDetails.tsx",
+            "public/logos/codex.svg",
+            "$ 4 files open",
+          ]
+        : activeDetailTab === "Config"
+          ? [
+              "workspace: oneclick-crm",
+              "branch: main",
+              "runtime: pnpm build",
+              "auto-attach: enabled",
+              "$ config synced",
+            ]
+          : activeDetailTab === "Metrics"
+            ? [
+                "cpu.avg: 28%",
+                "memory.avg: 52%",
+                "gpu.avg: 9%",
+                "network.avg: 32 Mbps",
+                "$ metrics streaming",
+              ]
+            : activeDetailTab === "Logs"
+              ? [
+                  "> replaying build logs",
+                  "@crm/db: cache hit 8a1d9c3f",
+                  "@crm/api: OK response 200",
+                  "@crm/web: OK bundle emitted",
+                  "$ logs attached",
+                ]
+              : [
+                  "11:42 Session started",
+                  "11:43 Workspace connected",
+                  "11:44 Task linked",
+                  "11:47 Build started",
+                  "$ event stream live",
+                ];
 
   return (
     <section
@@ -302,26 +355,28 @@ export default function SessionDetails({
             borderTop: "1px solid #f1f5f9",
           }}
         >
-          {["Overview", "Terminal", "Files", "Config", "Metrics", "Logs", "Events"].map(
-            (tab, index) => (
+          {detailTabs.map((tab) => (
               <button
                 key={tab}
+                onClick={() => setActiveDetailTab(tab)}
                 style={{
                   border: "none",
                   background: "transparent",
-                  color: index === 0 ? "#2563eb" : "#64748b",
+                  color: activeDetailTab === tab ? "#2563eb" : "#64748b",
                   fontSize: 12,
                   fontWeight: 600,
                   padding: 0,
                   cursor: "pointer",
-                  borderBottom: index === 0 ? "2px solid #2563eb" : "2px solid transparent",
+                  borderBottom:
+                    activeDetailTab === tab
+                      ? "2px solid #2563eb"
+                      : "2px solid transparent",
                   paddingBottom: 8,
                 }}
               >
                 {tab}
               </button>
-            ),
-          )}
+            ))}
         </div>
       </div>
 
@@ -359,7 +414,7 @@ export default function SessionDetails({
               }}
             >
               <span style={{ opacity: 0.65 }}>{">_"}</span>
-              <span>Live Terminal</span>
+              <span>{panelTitle}</span>
               <span style={{ opacity: 0.45, fontSize: 10 }}>Follow</span>
             </div>
             <div
@@ -374,7 +429,7 @@ export default function SessionDetails({
                 whiteSpace: "pre-wrap",
               }}
             >
-              {displayTerminalLines.map((line, index) => (
+              {panelLines.map((line, index) => (
                 <div
                   key={`${index}-${line}`}
                   style={{
