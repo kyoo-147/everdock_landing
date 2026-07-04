@@ -281,7 +281,7 @@ export function DashboardPreview({
                       placeholder="Search sessions, agents, workspaces..."
                       value={searchQuery}
                       onChange={(event) => setSearchQuery(event.target.value)}
-                      className="h-[34px] w-full rounded-[10px] border border-[#dde5f1] bg-white py-0 pl-[14px] pr-[2.7rem] text-[12px] font-medium leading-[34px] text-[#6d7890] outline-none transition-all placeholder:text-[#a4aec2] hover:border-[#d6deea] focus:border-[#d6deea] focus:ring-1 focus:ring-[#e9eef6]"
+                      className="h-[34px] w-full rounded-[10px] border border-[#dde5f1] bg-white py-0 pl-[17px] pr-[2.7rem] text-[12px] font-medium leading-[34px] text-[#6d7890] outline-none transition-all placeholder:text-[#a4aec2] hover:border-[#d6deea] focus:border-[#d6deea] focus:ring-1 focus:ring-[#e9eef6]"
                     />
                     <span className="pointer-events-none absolute right-[12px] top-1/2 inline-flex -translate-y-1/2 items-center gap-[1px] text-[#aab4c8]">
                       <span className="text-[10px] font-semibold leading-none">⌘</span>
