@@ -276,21 +276,15 @@ export function DashboardPreview({
 
               <div className={styles.mainArea}>
                 <header className={styles.toolbar}>
-                  <div className="relative w-[27rem] max-w-full sm:w-[30rem]">
-                    <Search className="absolute left-4 top-1/2 h-[14px] w-[14px] -translate-y-1/2 text-slate-400" />
+                  <div className="relative w-[26rem] max-w-full sm:w-[28rem]">
+                    <Search className="absolute left-3.5 top-1/2 h-[13px] w-[13px] -translate-y-1/2 text-[#a7b1c7]" />
                     <input
                       type="text"
                       placeholder="Search sessions, agents, workspaces..."
                       value={searchQuery}
                       onChange={(event) => setSearchQuery(event.target.value)}
-                      className="h-[38px] w-full rounded-[12px] border border-slate-200/90 bg-[#f8f9fc] py-0 pl-10 pr-[3.7rem] text-[12px] font-medium leading-[38px] text-slate-600 outline-none transition-all placeholder:text-slate-400 hover:bg-[#f5f7fa] focus:bg-white focus:ring-1 focus:ring-slate-300/80"
+                      className="h-[34px] w-full rounded-[10px] border border-[#dde5f1] bg-white py-0 pl-9 pr-3 text-[12px] font-medium leading-[34px] text-[#6d7890] outline-none transition-all placeholder:text-[#a4aec2] hover:border-[#d6deea] focus:border-[#d6deea] focus:ring-1 focus:ring-[#e9eef6]"
                     />
-                    <span className="absolute right-3 top-1/2 flex h-5 min-w-[2.9rem] -translate-y-1/2 items-center justify-center rounded-md border border-slate-200 bg-white px-1.5 font-mono text-[0px] leading-none text-transparent shadow-sm">
-                      ⌘ K
-                      <span className="absolute inset-0 flex items-center justify-center whitespace-nowrap text-[9px] font-semibold tracking-[0.04em] text-slate-400">
-                        Ctrl K
-                      </span>
-                    </span>
                   </div>
 
                   <div className="flex items-center gap-3 sm:gap-4">
