@@ -281,10 +281,10 @@ export function DashboardPreview({
                       placeholder="Search sessions, agents, workspaces..."
                       value={searchQuery}
                       onChange={(event) => setSearchQuery(event.target.value)}
-                      className="h-[34px] w-full rounded-[10px] border border-[#dde5f1] bg-white py-0 pl-3 pr-[3.9rem] text-[12px] font-medium leading-[34px] text-[#6d7890] outline-none transition-all placeholder:text-[#a4aec2] hover:border-[#d6deea] focus:border-[#d6deea] focus:ring-1 focus:ring-[#e9eef6]"
+                      className="h-[34px] w-full rounded-[10px] border border-[#dde5f1] bg-white py-0 pl-[14px] pr-[2.7rem] text-[12px] font-medium leading-[34px] text-[#6d7890] outline-none transition-all placeholder:text-[#a4aec2] hover:border-[#d6deea] focus:border-[#d6deea] focus:ring-1 focus:ring-[#e9eef6]"
                     />
-                    <span className="pointer-events-none absolute right-3 top-1/2 flex h-[18px] min-w-[2.35rem] -translate-y-1/2 items-center justify-center rounded-md border border-[#e4e9f2] bg-[#fbfcfe] px-1.5 font-mono text-[9px] font-semibold tracking-[0.04em] text-[#9ca8bc] shadow-[0_1px_2px_rgba(148,163,184,0.08)]">
-                      Ctrl K
+                    <span className="pointer-events-none absolute right-[12px] top-1/2 -translate-y-1/2 font-mono text-[10px] font-semibold tracking-[0.02em] text-[#aab4c8]">
+                      ⌘K
                     </span>
                   </div>
 
