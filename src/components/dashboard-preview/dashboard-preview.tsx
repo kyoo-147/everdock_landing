@@ -248,29 +248,28 @@ export function DashboardPreview({
           ref={frameRef}
           initial={{ opacity: 0, y: 36, scale: 0.965 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
+          style={{
+            transformPerspective: 1800,
+            rotateX: tilt.rotateX,
+            rotateY: tilt.rotateY,
+            boxShadow:
+              tilt.rotateX !== 0 || tilt.rotateY !== 0
+                ? "0 24px 48px rgba(15, 23, 42, 0.10)"
+                : "0 18px 40px rgba(15, 23, 42, 0.06)",
+          }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           onMouseMove={handleFrameMouseMove}
           onMouseLeave={handleFrameMouseLeave}
         >
           <div className={styles.frameGlow} aria-hidden="true" />
           <div
-            className={styles.tiltLayer}
-            style={{
-              transform: `perspective(1800px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-              boxShadow:
-                tilt.rotateX !== 0 || tilt.rotateY !== 0
-                  ? "0 24px 48px rgba(15, 23, 42, 0.10)"
-                  : "0 18px 40px rgba(15, 23, 42, 0.06)",
-            }}
+            className={styles.frameInner}
+            style={{ height: DASH_H * scale }}
           >
             <div
-              className={styles.frameInner}
-              style={{ height: DASH_H * scale }}
+              className={styles.dashboardScale}
+              style={{ transform: `scale(${scale})` }}
             >
-              <div
-                className={styles.dashboardScale}
-                style={{ transform: `scale(${scale})` }}
-              >
             <div className={styles.dashRoot}>
               <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
 
@@ -382,12 +381,11 @@ export function DashboardPreview({
                       </button>
                     </div>
                   )}
-	                </div>
-	              </div>
-	            </div>
-	              </div>
-	            </div>
-	          </div>
+			                </div>
+			              </div>
+			            </div>
+			          </div>
+			        </div>
         </motion.div>
       </div>
 

@@ -13,6 +13,7 @@
 
 .frame {
   position: relative;
+  overflow: hidden;
   border-radius: 24px;
   padding: 1px;
   background: linear-gradient(
